@@ -1,6 +1,6 @@
 # IA South Content Creator
 
-Plataforma multi-cliente para crear, programar, publicar y medir contenido en redes sociales con agentes de IA.
+Plataforma multi-cliente, de uso interno de IA South, para crear textos e imágenes, programar, publicar y medir contenido en redes sociales con agentes de IA.
 
 ## Documentos
 

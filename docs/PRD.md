@@ -1,12 +1,12 @@
 # PRD — IA South Content Creator
 
-Documento de requisitos de producto. Versión 0.1 (borrador para revisar).
+Documento de requisitos de producto. Versión 0.2 (borrador para revisar).
 
 ## 1. Resumen
 
-IA South Content Creator es una plataforma web con la que una agencia gestiona el contenido en redes sociales de varios clientes desde un solo sitio. Para cada cliente guarda su identidad de marca, estudia referencias de estilo, redacta los textos, planifica y publica el contenido en cinco redes y envía un informe semanal de resultados.
+IA South Content Creator es una plataforma web de uso interno con la que IA South gestiona el contenido en redes sociales de varios clientes desde un solo sitio. Para cada cliente guarda su identidad de marca, estudia referencias de estilo, redacta los textos, genera las imágenes, planifica y publica el contenido en cinco redes y envía un informe semanal de resultados.
 
-El trabajo lo hacen cuatro agentes de IA, cada uno con una función. Las personas de la agencia revisan y aprueban antes de que nada se publique.
+El trabajo lo hacen cinco agentes de IA, cada uno con una función. Las personas de la agencia revisan y aprueban antes de que nada se publique.
 
 ## 2. Problema
 
@@ -68,7 +68,17 @@ Los valores de partida se medirán con los primeros clientes; hoy no hay datos.
 - RF-33. Entrega varias variantes por pieza para que el gestor elija.
 - RF-34. Aprende de los resultados: usa las métricas de publicaciones anteriores para priorizar lo que mejor funciona con ese público.
 
-### 5.5 Agente de calendario y publicación
+### 5.5 Agente diseñador de imágenes
+
+- RF-60. El agente genera las imágenes de cada pieza: imagen única, carrusel y portada de vídeo.
+- RF-61. Respeta la identidad del cliente: paleta de colores, tipografías, logotipo y estilo visual.
+- RF-62. Se apoya en el perfil de estilo del cliente y en el texto ya elegido para la pieza.
+- RF-63. Entrega cada imagen en el tamaño y la proporción que pide cada red.
+- RF-64. Entrega varias propuestas por pieza; el gestor elige una, pide cambios o sube una imagen propia en su lugar.
+- RF-65. Las imágenes pasan por la misma aprobación humana que los textos.
+- RF-66. No genera imágenes de personas reales ni reproduce marcas, logotipos u obras de terceros.
+
+### 5.6 Agente de calendario y publicación
 
 - RF-40. Un calendario por cliente muestra las piezas por día, hora y red.
 - RF-41. El agente propone un plan de publicaciones para el periodo que se le pida, con las mejores fechas y horas según los datos del cliente.
@@ -78,7 +88,7 @@ Los valores de partida se medirán con los primeros clientes; hoy no hay datos.
 - RF-45. Si una publicación falla, se reintenta y, si sigue fallando, se avisa al gestor con el motivo.
 - RF-46. Redes: TikTok, Instagram, Facebook, LinkedIn y YouTube.
 
-### 5.6 Agente analista de resultados
+### 5.7 Agente analista de resultados
 
 - RF-50. Cada semana recoge las métricas de las publicaciones y de las cuentas: alcance, impresiones, interacciones, seguidores, clics y reproducciones.
 - RF-51. Redacta un informe por cliente: qué se publicó, qué funcionó mejor, qué funcionó peor, comparación con la semana anterior y recomendaciones.
@@ -86,9 +96,10 @@ Los valores de partida se medirán con los primeros clientes; hoy no hay datos.
 - RF-53. El gestor puede revisar el informe antes del envío o dejarlo en envío automático, a elegir por cliente.
 - RF-54. Los informes anteriores se pueden consultar en la plataforma.
 
-### 5.7 Fuera de alcance en la primera versión
+### 5.8 Fuera de alcance en la primera versión
 
-- Generación de imágenes y vídeos desde la plataforma. Las piezas visuales se suben ya hechas.
+- Generación de vídeos desde la plataforma. Los vídeos se suben ya hechos.
+- Venta o cesión de la plataforma a otras agencias. La primera versión es para uso interno de IA South.
 - Publicidad de pago.
 - Responder comentarios y mensajes.
 - Acceso del cliente final a la plataforma.
@@ -110,6 +121,7 @@ Los valores de partida se medirán con los primeros clientes; hoy no hay datos.
 | Cada red exige revisar y aprobar la aplicación antes de publicar en nombre de terceros | Retrasa semanas la publicación automática | Pedir las aprobaciones al empezar el proyecto; lanzar red por red |
 | Las redes limitan lo que se puede leer de perfiles ajenos | El análisis de referencias por enlace puede no funcionar en todas | Admitir siempre la subida manual de capturas y vídeos |
 | Una publicación errónea daña la marca del cliente | Pérdida de confianza | Aprobación humana obligatoria |
+| Las imágenes generadas no encajan con la marca o salen con texto mal escrito | Más revisión manual de la prevista | Varias propuestas por pieza, aprobación humana y opción de subir una imagen propia |
 | Coste de uso de la IA por cliente | Margen menor del previsto | Registrar el coste por cliente y por agente desde el primer día |
 
 Los requisitos exactos de cada red (permisos, tipos de cuenta, límites) cambian con frecuencia y hay que comprobarlos en su documentación oficial antes de empezar cada integración.
@@ -119,15 +131,22 @@ Los requisitos exactos de cada red (permisos, tipos de cuenta, límites) cambian
 | Fase | Contenido |
 |---|---|
 | 1. Base | Acceso de usuarios, clientes, selector de cliente, identidad de marca |
-| 2. Creación | Agente analista de estilo y agente copywriter |
+| 2. Creación | Agente analista de estilo, agente copywriter y agente diseñador de imágenes |
 | 3. Publicación | Calendario, aprobación y publicación automática, red por red |
 | 4. Medición | Recogida de métricas e informe semanal por email |
 | 5. Ampliación | Acceso del cliente final para aprobar, y lo que se decida después |
 
 ## 9. Preguntas abiertas
 
-1. ¿La plataforma es solo para uso interno de IA South o se venderá a otras agencias?
-2. ¿Cuántos clientes y cuántas publicaciones por semana se esperan el primer año?
-3. ¿El informe semanal va con la marca de IA South, con la del cliente o con ambas?
-4. ¿Por qué red se empieza a publicar?
-5. ¿Las piezas visuales las hace la agencia fuera de la plataforma, o se quiere generarlas dentro más adelante?
+1. ¿Cuántos clientes y cuántas publicaciones por semana se esperan el primer año?
+2. ¿El informe semanal va con la marca de IA South, con la del cliente o con ambas?
+3. ¿Por qué red se empieza a publicar?
+4. ¿Qué servicio de generación de imágenes se usa? Ver las decisiones pendientes del SDD.
+
+## 10. Decisiones tomadas
+
+| Decisión | Fecha |
+|---|---|
+| Aprobación humana obligatoria antes de publicar | 2026-12-06 |
+| La primera versión genera imágenes; los vídeos se suben ya hechos | 2026-12-06 |
+| Uso interno de IA South, al menos de inicio | 2026-12-06 |

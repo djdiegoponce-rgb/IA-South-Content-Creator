@@ -1,6 +1,6 @@
 # Agentes
 
-Especificación de los cuatro agentes de IA South Content Creator. Complementa a [SDD.md](SDD.md).
+Especificación de los cinco agentes de IA South Content Creator. Complementa a [SDD.md](SDD.md).
 
 Reglas comunes:
 
@@ -44,7 +44,28 @@ Reglas comunes:
 
 **Límites.** No inventa datos, testimonios ni promesas que el cliente no haya dado. No promete resultados que el producto no garantiza.
 
-## 3. Planificador de calendario
+## 3. Diseñador de imágenes
+
+**Función.** Genera las imágenes de cada pieza de acuerdo con la identidad del cliente.
+
+| | |
+|---|---|
+| Se activa | Cuando el gestor pide imágenes para una pieza, una vez elegido el texto |
+| Recibe | Texto elegido, identidad de marca (colores, tipografías, logotipo), perfil de estilo, red de destino |
+| Herramientas | Generar una imagen, editar una imagen, componer texto y logotipo sobre la imagen, guardar propuestas |
+| Entrega | Varias propuestas por pieza, cada una en las proporciones que pide cada red |
+
+**Cómo trabaja.**
+
+1. Decide el concepto visual a partir del texto y del perfil de estilo.
+2. Escribe la instrucción para el generador y pide varias propuestas.
+3. Superpone el texto y el logotipo con las tipografías y colores reales del cliente.
+4. Revisa cada resultado: colores de marca, legibilidad, texto correcto. Descarta lo que no cumple.
+5. Atiende cambios del gestor («más claro», «sin personas», «otro fondo») editando la propuesta elegida.
+
+**Límites.** No genera imágenes de personas reales ni imita marcas, logotipos u obras de terceros. No genera vídeo.
+
+## 4. Planificador de calendario
 
 **Función.** Mantiene el calendario de publicaciones de cada cliente y deja cada pieza lista para salir en su red, su día y su hora.
 
@@ -59,7 +80,7 @@ Reglas comunes:
 
 **Límites.** Propone; no aprueba. La publicación la ejecuta la cola de tareas, solo sobre piezas aprobadas por una persona.
 
-## 4. Analista de resultados
+## 5. Analista de resultados
 
 **Función.** Mide cada semana los resultados de cada cliente y redacta el informe que se le envía.
 
@@ -84,10 +105,13 @@ Reglas comunes:
 ```
 Analista de estilo ──► perfil de estilo ──┐
                                           ▼
-Público e identidad ─────────────────► Copywriter ──► variantes ──► aprobación humana
+Público e identidad ─────────────────► Copywriter ──► texto ──► Diseñador de imágenes
                                           ▲                              │
+                                          │                              ▼
+                                          │                      aprobación humana
+                                          │                              │
                                           │                              ▼
 Analista de resultados ◄── métricas ◄── publicación ◄── Planificador de calendario
 ```
 
-Los resultados que mide el analista vuelven al copywriter y al planificador, de modo que cada semana trabajan con lo aprendido en la anterior.
+Los resultados que mide el analista vuelven al copywriter, al diseñador y al planificador, de modo que cada semana trabajan con lo aprendido en la anterior.

@@ -1,6 +1,6 @@
 # SDD — Diseño del sistema
 
-Documento de diseño de software de IA South Content Creator. Versión 0.1 (borrador). Desarrolla los requisitos de [PRD.md](PRD.md).
+Documento de diseño de software de IA South Content Creator. Versión 0.2 (borrador). Desarrolla los requisitos de [PRD.md](PRD.md).
 
 ## 1. Decisiones principales
 
@@ -11,6 +11,7 @@ Documento de diseño de software de IA South Content Creator. Versión 0.1 (borr
 | Alojamiento | Vercel | Despliegue directo desde GitHub |
 | Tareas programadas y colas | Inngest o Trigger.dev (por decidir) | Reintentos y programación a fecha y hora sin servidor propio |
 | Agentes de IA | API de Claude | Lectura de texto, imagen y web; uso de herramientas |
+| Generación de imágenes | Servicio externo de generación de imágenes (por decidir) | Claude lee imágenes pero no las genera |
 | Email | Resend | Envío de los informes semanales |
 
 La pila es una propuesta. Se puede cambiar cualquier pieza antes de empezar a programar.
@@ -23,7 +24,7 @@ Navegador
    ▼
 Aplicación web (Next.js en Vercel)
    │            │
-   │            ├──► Agentes (API de Claude)
+   │            ├──► Agentes (API de Claude) ──► Generador de imágenes
    │            │
    ▼            ▼
 Supabase     Cola de tareas ──► Conectores de redes ──► TikTok, Instagram,
@@ -35,7 +36,7 @@ archivos)        │
 
 Hay dos tipos de trabajo y se separan a propósito:
 
-- **Trabajo de criterio**, que hacen los agentes: analizar un estilo, redactar un texto, proponer un calendario, interpretar métricas.
+- **Trabajo de criterio**, que hacen los agentes: analizar un estilo, redactar un texto, diseñar una imagen, proponer un calendario, interpretar métricas.
 - **Trabajo mecánico**, que hace código normal: publicar a una hora, reintentar, recoger métricas, enviar un email.
 
 Un agente nunca publica directamente. Deja la pieza preparada, una persona la aprueba y la cola de tareas la publica. Así una publicación no depende de que un modelo de IA acierte en el momento.
@@ -63,6 +64,7 @@ Un agente nunca publica directamente. Deja la pieza preparada, una persona la ap
 | `style_profiles` | Perfil de estilo resumido por cliente, con versiones |
 | `content_items` | Pieza de contenido: idea, archivos, estado |
 | `content_variants` | Texto adaptado a cada red, y variantes para elegir |
+| `content_assets` | Imágenes y vídeos de cada pieza: generados o subidos, con su tamaño, la instrucción usada y cuál se eligió |
 | `scheduled_posts` | Qué variante sale, en qué cuenta, qué día y a qué hora |
 | `publish_attempts` | Cada intento de publicación y su resultado |
 | `metrics_snapshots` | Métricas por publicación y por cuenta, con fecha |
@@ -116,14 +118,28 @@ Estos puntos son los que conozco de cada API y hay que confirmarlos en la docume
 
 Todas piden que la aplicación pase una revisión antes de publicar en cuentas de terceros. Conviene solicitarlas al inicio.
 
-## 8. Análisis de referencias
+## 8. Generación de imágenes
+
+1. El agente diseñador recibe el texto elegido, la identidad de marca y el perfil de estilo, y escribe la instrucción para el generador de imágenes.
+2. El generador devuelve varias propuestas, que se guardan en los archivos del cliente.
+3. El agente revisa cada propuesta contra la marca (colores, legibilidad, texto bien escrito) y descarta las que no cumplen.
+4. El gestor elige una, pide cambios o sube una imagen propia.
+
+Dos decisiones de diseño:
+
+- **El texto y el logotipo se superponen con código**, no los dibuja el generador. Así las tipografías y el logotipo del cliente son los reales y el texto nunca sale mal escrito. El generador produce el fondo o la ilustración.
+- **El generador va detrás de un contrato propio** (`generar`, `editar`), igual que los conectores de redes, para poder cambiar de servicio sin tocar el resto.
+
+Cada red pide proporciones distintas (cuadrada, vertical, horizontal). La composición final se produce una vez por proporción a partir de la misma propuesta.
+
+## 9. Análisis de referencias
 
 - Entrada por enlace o por archivo subido (capturas, vídeos, texto).
 - Las páginas web públicas se leen directamente. Para publicaciones en redes, la lectura automática depende de lo que cada red permita; la subida manual funciona siempre.
 - El análisis de cada referencia se guarda, y el perfil de estilo del cliente se regenera cuando cambian sus referencias.
 - El perfil guarda patrones (estructura, ritmo, tipo de gancho), no el contenido original.
 
-## 9. Métricas e informes
+## 10. Métricas e informes
 
 1. Una tarea diaria recoge las métricas de las publicaciones recientes y de cada cuenta y las guarda con fecha.
 2. Una tarea semanal por cliente reúne los datos de la semana y de la anterior.
@@ -131,7 +147,7 @@ Todas piden que la aplicación pase una revisión antes de publicar en cuentas d
 4. Según la configuración del cliente, el informe se envía directamente o queda pendiente de revisión.
 5. Resend envía el email y se guarda el resultado del envío.
 
-## 10. Seguridad
+## 11. Seguridad
 
 - Credenciales de redes cifradas en la base de datos; solo las lee el servidor.
 - Reglas de seguridad por fila en todas las tablas con `client_id`, con pruebas automáticas que confirmen que un cliente no ve datos de otro.
@@ -139,16 +155,17 @@ Todas piden que la aplicación pase una revisión antes de publicar en cuentas d
 - Registro de quién aprobó cada pieza y cuándo.
 - Claves y secretos en variables de entorno, nunca en el repositorio.
 
-## 11. Pruebas
+## 12. Pruebas
 
 - Pruebas de aislamiento entre clientes.
 - Conectores probados contra cuentas de prueba de cada red.
 - Conjunto fijo de casos para evaluar a cada agente cuando se cambien sus instrucciones o el modelo.
-- Prueba de extremo a extremo: crear cliente, generar pieza, aprobar, publicar en cuenta de prueba, recoger métricas y enviar informe.
+- Prueba de extremo a extremo: crear cliente, generar texto e imagen, aprobar, publicar en cuenta de prueba, recoger métricas y enviar informe.
 
-## 12. Decisiones pendientes
+## 13. Decisiones pendientes
 
 1. Inngest o Trigger.dev para la cola de tareas.
 2. Zona horaria: una por cliente (propuesta) o una para toda la agencia.
 3. Cuánto tiempo se conservan las métricas detalladas.
 4. Formato del informe: solo email, o email con PDF adjunto.
+5. Servicio de generación de imágenes. Se elegirá probando dos o tres candidatos con la marca de un cliente real y comparando calidad, coste por imagen, posibilidad de editar una imagen ya generada y condiciones de uso comercial.
