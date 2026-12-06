@@ -11,7 +11,7 @@ Documento de diseño de software de IA South Content Creator. Versión 0.2 (borr
 | Alojamiento | Vercel | Despliegue directo desde GitHub |
 | Tareas programadas y colas | Inngest o Trigger.dev (por decidir) | Reintentos y programación a fecha y hora sin servidor propio |
 | Agentes de IA | API de Claude | Lectura de texto, imagen y web; uso de herramientas |
-| Generación de imágenes | Servicio externo de generación de imágenes (por decidir) | Claude lee imágenes pero no las genera |
+| Generación de imágenes | GPT Image 2.5, de OpenAI, por su API | Claude lee imágenes pero no las genera |
 | Email | Resend | Envío de los informes semanales |
 
 La pila es una propuesta. Se puede cambiar cualquier pieza antes de empezar a programar.
@@ -128,7 +128,7 @@ Todas piden que la aplicación pase una revisión antes de publicar en cuentas d
 Dos decisiones de diseño:
 
 - **El texto y el logotipo se superponen con código**, no los dibuja el generador. Así las tipografías y el logotipo del cliente son los reales y el texto nunca sale mal escrito. El generador produce el fondo o la ilustración.
-- **El generador va detrás de un contrato propio** (`generar`, `editar`), igual que los conectores de redes, para poder cambiar de servicio sin tocar el resto.
+- **El generador va detrás de un contrato propio** (`generar`, `editar`), igual que los conectores de redes, para poder cambiar de modelo o de servicio sin tocar el resto. El primero que se implementa es GPT Image 2.5.
 
 Cada red pide proporciones distintas (cuadrada, vertical, horizontal). La composición final se produce una vez por proporción a partir de la misma propuesta.
 
@@ -168,4 +168,5 @@ Cada red pide proporciones distintas (cuadrada, vertical, horizontal). La compos
 2. Zona horaria: una por cliente (propuesta) o una para toda la agencia.
 3. Cuánto tiempo se conservan las métricas detalladas.
 4. Formato del informe: solo email, o email con PDF adjunto.
-5. Servicio de generación de imágenes. Se elegirá probando dos o tres candidatos con la marca de un cliente real y comparando calidad, coste por imagen, posibilidad de editar una imagen ya generada y condiciones de uso comercial.
+5. Variante de GPT Image 2.5. La API ofrece dos, `gpt-image-2.5-sunburst` y `gpt-image-2.5-flare`, al mismo precio por token. Se elegirá probando ambas con la marca de un cliente real.
+6. Texto y logotipo: superpuestos con código (propuesta actual) o dibujados por el generador. Se decidirá con la misma prueba, según lo bien que GPT Image 2.5 escriba texto y respete un logotipo.

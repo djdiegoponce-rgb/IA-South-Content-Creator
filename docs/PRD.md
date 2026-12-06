@@ -122,6 +122,7 @@ Los valores de partida se medirán con los primeros clientes; hoy no hay datos.
 | Las redes limitan lo que se puede leer de perfiles ajenos | El análisis de referencias por enlace puede no funcionar en todas | Admitir siempre la subida manual de capturas y vídeos |
 | Una publicación errónea daña la marca del cliente | Pérdida de confianza | Aprobación humana obligatoria |
 | Las imágenes generadas no encajan con la marca o salen con texto mal escrito | Más revisión manual de la prevista | Varias propuestas por pieza, aprobación humana y opción de subir una imagen propia |
+| La plataforma depende de dos proveedores de IA (Anthropic para los agentes y OpenAI para las imágenes) | Dos cuentas, dos facturas y dos posibles puntos de fallo | Registrar el coste de cada uno por separado; el generador de imágenes se puede sustituir |
 | Coste de uso de la IA por cliente | Margen menor del previsto | Registrar el coste por cliente y por agente desde el primer día |
 
 Los requisitos exactos de cada red (permisos, tipos de cuenta, límites) cambian con frecuencia y hay que comprobarlos en su documentación oficial antes de empezar cada integración.
@@ -141,7 +142,6 @@ Los requisitos exactos de cada red (permisos, tipos de cuenta, límites) cambian
 1. ¿Cuántos clientes y cuántas publicaciones por semana se esperan el primer año?
 2. ¿El informe semanal va con la marca de IA South, con la del cliente o con ambas?
 3. ¿Por qué red se empieza a publicar?
-4. ¿Qué servicio de generación de imágenes se usa? Ver las decisiones pendientes del SDD.
 
 ## 10. Decisiones tomadas
 
@@ -150,3 +150,4 @@ Los requisitos exactos de cada red (permisos, tipos de cuenta, límites) cambian
 | Aprobación humana obligatoria antes de publicar | 2026-12-06 |
 | La primera versión genera imágenes; los vídeos se suben ya hechos | 2026-12-06 |
 | Uso interno de IA South, al menos de inicio | 2026-12-06 |
+| Las imágenes se generan con GPT Image 2.5, de OpenAI | 2026-12-06 |
